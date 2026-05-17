@@ -1426,7 +1426,7 @@
 <!-- MODAL: RECURRLY INDEX REVEAL -->
 <div class="modal-backdrop" id="modalIndex">
   <div class="modal">
-    <button class="modal-close" onclick="closeAllModals()">×</button>
+    <button class="modal-close" onclick="redirectToMainSite(0)">×</button>
     <div class="index-hero">
       <div class="index-label">Your Recurrly Index</div>
       <div class="index-number" id="indexNumber">₹0</div>
@@ -1750,15 +1750,24 @@
     openModal('modalIndex');
   }
 
+  function redirectToMainSite(delay = 500) {
+    setTimeout(() => {
+      window.location.href = "https://recurrly.shop/";
+    }, delay);
+  }
+
   // ============ SHARING ============
   function shareIndex() {
     const text = `My Recurrly Index: ₹${currentIndex.annual.toLocaleString('en-IN')}/year on ${currentIndex.count} subscriptions. I'm officially ${currentIndex.personality}. Recurrly helps you scan, track, and get reminded before renewals. Find yours → recurrly.shop`;
 
     if (navigator.share) {
-      navigator.share({ title: 'My Recurrly Index', text, url: 'https://recurrly.shop' });
+      navigator.share({ title: 'My Recurrly Index', text, url: 'https://recurrly.shop' })
+        .then(() => redirectToMainSite(600))
+        .catch(() => redirectToMainSite(600));
     } else {
       navigator.clipboard.writeText(text);
       alert('Copied! Paste it on your Instagram story 📲');
+      redirectToMainSite(800);
     }
   }
 
@@ -1768,7 +1777,8 @@
     const btn = event.target;
     const orig = btn.textContent;
     btn.textContent = 'Copied ✓';
-    setTimeout(() => btn.textContent = orig, 1500);
+    setTimeout(() => btn.textContent = orig, 500);
+    redirectToMainSite(900);
   }
 
   function escapeHtml(s) {
