@@ -1,0 +1,17 @@
+{
+  "name": "recurrly-vercel",
+  "version": "1.0.0",
+  "description": "Recurrly soft-launch marketing site",
+  "type": "module",
+  "scripts": {
+    "deploy": "vercel --prod"
+
+},
+  "dependencies": {
+    "openai": "^4.65.0",
+    "pdf-parse": "^1.1.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,1779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Recurrly — Scan, track, and never miss a subscription renewal.</title>
+  <meta name="description" content="Recurrly scans your statement to find subscriptions, then helps you track them and get reminded before the next renewal. Plus, free biriyani for the first 50.">
+
+  <meta property="og:title" content="Find my subscriptions. Join Recurrly early access.">
+  <meta property="og:description" content="Scan your statement, discover your subscription damage, and join early access for the Recurrly app — built to track renewals and stop surprise charges.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://recurrly.shop">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --cream: #fff9e3;
+      --cream-soft: #fffced;
+      --navy: #081126;
+      --navy-soft: #1a2238;
+      --accent: #ff6b35;
+      --accent-soft: #ffe5d9;
+      --muted: rgba(8, 17, 38, 0.55);
+      --border: rgba(8, 17, 38, 0.1);
+      --display: 'Fraunces', serif;
+      --body: 'Inter Tight', -apple-system, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    body {
+      font-family: var(--body);
+      background: var(--cream);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(255, 249, 227, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: var(--display);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.02em;
+      font-style: italic;
+    }
+
+    .nav-cta {
+      padding: 10px 20px;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 100px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.2s;
+    }
+
+    .nav-cta:hover { transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 40px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -10%; right: -10%;
+      width: 60%; height: 80%;
+      background: radial-gradient(circle at center, var(--accent-soft) 0%, transparent 70%);
+      filter: blur(60px);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -10%; left: -10%;
+      width: 50%; height: 60%;
+      background: radial-gradient(circle at center, rgba(8, 17, 38, 0.08) 0%, transparent 70%);
+      filter: blur(60px);
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 32px;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .tag::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.8rem, 7.5vw, 6rem);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-bottom: 28px;
+      animation: slideUp 1s ease-out 0.1s both;
+    }
+
+    h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+      max-width: 600px;
+      color: var(--muted);
+      margin-bottom: 24px;
+      animation: slideUp 1s ease-out 0.2s both;
+    }
+
+    .biriyani-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 100px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 40px;
+      animation: slideUp 1s ease-out 0.25s both;
+    }
+
+    .biriyani-line .emoji { font-size: 1.2rem; }
+
+    .cta-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      animation: slideUp 1s ease-out 0.3s both;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: 18px 36px;
+      border-radius: 100px;
+      font-family: var(--body);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--cream);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(255, 107, 53, 0.3);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: var(--cream-soft); }
+
+    .hero-meta {
+      margin-top: 32px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      animation: slideUp 1s ease-out 0.4s both;
+    }
+
+    .hero-meta span {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-meta span::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section { padding: 100px 40px; position: relative; z-index: 2; }
+    .container { max-width: 1000px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 32px;
+    }
+
+    h2 em { font-style: italic; color: var(--accent); }
+
+    h3 {
+      font-family: var(--display);
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    /* How it works */
+    .how-section { background: var(--cream-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 60px;
+    }
+
+    .step {
+      padding: 32px;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: 3rem;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .step p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Trust section */
+    .trust { text-align: center; padding: 80px 40px; }
+    .trust h2 { max-width: 700px; margin: 0 auto 24px; }
+    .trust-sub { color: var(--muted); max-width: 600px; margin: 0 auto 40px; font-size: 1.1rem; }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .trust-item {
+      padding: 24px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      font-size: 0.9rem;
+    }
+
+    .trust-item strong { display: block; margin-bottom: 6px; }
+
+    /* Footer */
+    footer {
+      padding: 60px 40px 40px;
+      border-top: 1px solid var(--border);
+      background: var(--cream-soft);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .copyright { color: var(--muted); font-size: 0.85rem; }
+
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a {
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 17, 38, 0.5);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .modal {
+      background: var(--cream);
+      border-radius: 32px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 48px;
+      position: relative;
+      animation: slideUp 0.5s ease-out;
+      border: 1px solid var(--border);
+      box-shadow: 0 40px 80px rgba(8, 17, 38, 0.2);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: transparent;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+
+    .modal-close:hover { background: var(--cream-soft); }
+
+    .modal h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 12px;
+    }
+
+    .modal p { color: var(--muted); margin-bottom: 24px; }
+
+    /* Upload zone */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 20px;
+      padding: 40px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      background: var(--cream-soft);
+      margin-bottom: 16px;
+    }
+
+    .upload-zone:hover, .upload-zone.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .upload-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .upload-text {
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .upload-hint {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .file-input { display: none; }
+
+    .upload-or {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin: 16px 0;
+      position: relative;
+    }
+
+    .upload-or::before, .upload-or::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 30%;
+      height: 1px;
+      background: var(--border);
+    }
+    .upload-or::before { left: 0; }
+    .upload-or::after { right: 0; }
+
+    .demo-btn {
+      width: 100%;
+      padding: 16px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      cursor: pointer;
+      font-family: var(--body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      transition: all 0.2s;
+    }
+
+    .demo-btn:hover { background: var(--cream-soft); }
+
+    .privacy-note {
+      margin-top: 20px;
+      padding: 14px 18px;
+      background: var(--cream-soft);
+      border-radius: 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      gap: 10px;
+    }
+
+    .privacy-note strong { color: var(--navy); }
+
+
+    /* Cleaner upload flow */
+    .upload-flow-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 22px 0;
+    }
+
+    .upload-flow-step {
+      padding: 14px 10px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .upload-flow-step .flow-icon {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .upload-flow-step strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .upload-flow-step span {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .upload-zone.clean-upload {
+      border: 0;
+      background: var(--cream-soft);
+      box-shadow: inset 0 0 0 1px var(--border);
+      padding: 34px 24px;
+      margin-top: 18px;
+    }
+
+    .upload-zone.clean-upload:hover,
+    .upload-zone.clean-upload.dragover {
+      background: var(--accent-soft);
+      box-shadow: inset 0 0 0 2px var(--accent);
+    }
+
+    /* Processing state */
+    .processing {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .loader {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 24px;
+      border: 3px solid var(--accent-soft);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    .processing-steps {
+      list-style: none;
+      max-width: 280px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .processing-steps li {
+      padding: 10px 0;
+      color: var(--muted);
+      transition: color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .processing-steps li.active {
+      color: var(--navy);
+      font-weight: 600;
+    }
+
+    .processing-steps li.done { color: var(--muted); }
+    .processing-steps li.done::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .processing-steps li:not(.done):not(.active)::before {
+      content: '○';
+      color: var(--border);
+    }
+
+    .processing-steps li.active::before {
+      content: '●';
+      color: var(--accent);
+      animation: pulse 1s infinite;
+    }
+
+
+    .recurrly-loading-copy {
+      margin-top: 22px;
+      animation: textFadeCycle 3.6s ease-in-out infinite;
+    }
+
+    .recurrly-loading-copy h3 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .recurrly-loading-copy p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    @keyframes textFadeCycle {
+      0% { opacity: 0; transform: translateY(8px); }
+      18% { opacity: 1; transform: translateY(0); }
+      78% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-6px); }
+    }
+
+    /* Results preview */
+    .preview-list {
+      list-style: none;
+      margin: 24px 0;
+      max-height: 200px;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to bottom, black 60%, transparent);
+      -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent);
+    }
+
+    .preview-list li {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preview-list .sub-name { font-weight: 600; }
+    .preview-list .sub-price { color: var(--accent); font-weight: 600; }
+
+    .preview-stat {
+      padding: 20px;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 16px;
+      margin: 24px 0;
+      text-align: center;
+    }
+
+    .preview-stat .label {
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+
+    .preview-stat .value {
+      font-family: var(--display);
+      font-size: 2.5rem;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--accent);
+    }
+
+
+    /* App positioning cards */
+    .app-intro-card {
+      margin: 22px 0;
+      padding: 22px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    .app-intro-card strong {
+      color: var(--navy);
+    }
+
+    .app-intro-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .app-feature-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .app-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--navy);
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .app-feature-list li::before {
+      content: '✓';
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .early-access-note {
+      margin: 20px 0 0;
+      padding: 16px 18px;
+      background: var(--accent-soft);
+      border-radius: 16px;
+      color: var(--navy);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .early-access-note strong {
+      color: var(--accent);
+    }
+
+    .mini-product-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      margin-bottom: 16px;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 100px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+
+    .no-sub-card {
+      margin: 24px 0;
+      padding: 24px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .no-sub-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .no-sub-card h3 {
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .no-sub-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Waitlist form */
+    .waitlist-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .waitlist-form input {
+      padding: 16px 20px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-family: var(--body);
+      font-size: 1rem;
+      background: var(--cream-soft);
+      color: var(--navy);
+      transition: border-color 0.2s;
+    }
+
+    .waitlist-form input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .waitlist-form button {
+      padding: 18px;
+      background: var(--accent);
+      color: var(--cream);
+      border: none;
+      border-radius: 100px;
+      font-family: var(--body);
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .waitlist-form button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(255, 107, 53, 0.3);
+    }
+
+    .waitlist-form button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-error {
+      color: #d63031;
+      font-size: 0.85rem;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    /* Recurrly Index reveal */
+    .index-hero {
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .index-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .index-number {
+      font-family: var(--display);
+      font-size: clamp(3rem, 8vw, 5rem);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .index-period {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .index-personality {
+      display: inline-block;
+      padding: 12px 24px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 100px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 32px;
+    }
+
+    .index-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .index-stat {
+      padding: 16px;
+      background: var(--cream-soft);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .index-stat .num {
+      font-family: var(--display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .index-stat .desc { font-size: 0.8rem; color: var(--muted); }
+
+    /* Coupon */
+    .coupon {
+      margin: 28px 0;
+      padding: 28px;
+      background: var(--navy);
+      color: var(--cream);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      border: 2px dashed var(--accent);
+    }
+
+    .coupon::before {
+      content: '🍛';
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      font-size: 6rem;
+      opacity: 0.15;
+      transform: rotate(15deg);
+    }
+
+    .coupon-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .coupon h3 {
+      color: var(--cream);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .coupon p { color: rgba(255, 249, 227, 0.75); font-size: 0.85rem; margin-bottom: 16px; }
+
+    .coupon-code {
+      display: inline-block;
+      padding: 12px 20px;
+      background: var(--accent);
+      color: var(--cream);
+      border-radius: 100px;
+      font-family: var(--display);
+      font-style: italic;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      font-size: 1.1rem;
+    }
+
+    .share-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .share-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 14px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-family: var(--body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--navy);
+      transition: all 0.2s;
+    }
+
+    .share-btn:hover { background: var(--accent-soft); }
+    .share-btn.primary { background: var(--accent); color: var(--cream); border-color: var(--accent); }
+    .share-btn.primary:hover { background: #e85a25; }
+
+    /* Animations */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.2); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Welcome overlay */
+    .welcome-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--cream);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: overlayFade 2.4s ease-in-out forwards;
+      pointer-events: none;
+    }
+
+    .welcome-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .welcome-text {
+      font-family: var(--display);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      color: var(--navy);
+      opacity: 0;
+      animation: welcomeTextFade 2s ease-in-out forwards;
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .welcome-text em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    @keyframes welcomeTextFade {
+      0% { opacity: 0; transform: translateY(20px); }
+      25% { opacity: 1; transform: translateY(0); }
+      75% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-10px); }
+    }
+
+    @keyframes overlayFade {
+      0%, 85% { opacity: 1; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    /* Mobile */
+    /* Global mobile-friendly defaults */
+    button, a, label { -webkit-tap-highlight-color: transparent; }
+    input { font-size: 16px; } /* prevents iOS auto-zoom on focus */
+
+    /* Tablet and below */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-cta { padding: 10px 18px; font-size: 0.8rem; }
+
+      /* Hero */
+      .hero { padding: 90px 20px 60px; min-height: 100svh; min-height: 100vh; }
+      .hero-inner { width: 100%; }
+      h1 { font-size: clamp(2.2rem, 9vw, 3.4rem); margin-bottom: 20px; line-height: 1; }
+      .hero-sub { font-size: 1rem; margin-bottom: 32px; line-height: 1.55; }
+      .tag { margin-bottom: 24px; font-size: 0.8rem; padding: 7px 14px; }
+      .cta-group { flex-direction: column; align-items: stretch; gap: 12px; }
+      .btn-primary, .btn-secondary { justify-content: center; padding: 18px 24px; width: 100%; font-size: 0.95rem; }
+      .hero-meta { gap: 14px; margin-top: 24px; flex-direction: column; }
+      .hero-meta span { font-size: 0.8rem; }
+
+      /* Sections */
+      section { padding: 64px 20px; }
+      h2 { font-size: clamp(1.7rem, 7vw, 2.4rem); margin-bottom: 24px; }
+      .section-label { font-size: 0.7rem; }
+
+      /* How it works */
+      .steps { margin-top: 36px; gap: 14px; }
+      .step { padding: 24px 22px; border-radius: 20px; }
+      .step-num { font-size: 2.4rem; margin-bottom: 10px; }
+      .step h3 { font-size: 1.2rem; }
+      .step p { font-size: 0.9rem; }
+
+      /* Trust */
+      .trust { padding: 64px 20px; }
+      .trust-sub { font-size: 0.95rem; margin-bottom: 32px; }
+      .trust-grid { gap: 10px; margin-top: 32px; }
+      .trust-item { padding: 18px; font-size: 0.85rem; border-radius: 14px; }
+
+      /* Modal */
+      .modal-backdrop { padding: 12px; align-items: flex-end; }
+      .modal {
+        padding: 32px 22px 28px;
+        border-radius: 24px 24px 0 0;
+        max-height: 92vh;
+        margin-bottom: 0;
+      }
+      .modal h2 { font-size: 1.6rem; margin-bottom: 10px; }
+      .modal p { font-size: 0.9rem; margin-bottom: 20px; }
+      .modal-close { width: 44px; height: 44px; top: 12px; right: 12px; font-size: 1.6rem; }
+
+      .upload-flow-mini {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin: 18px 0;
+      }
+
+      .upload-flow-step {
+        display: flex;
+        align-items: center;
+        text-align: left;
+        gap: 12px;
+        padding: 12px 14px;
+      }
+
+      .upload-flow-step .flow-icon {
+        margin: 0;
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+        flex-shrink: 0;
+      }
+
+      .upload-flow-step strong { font-size: 0.84rem; }
+      .upload-flow-step span { font-size: 0.72rem; }
+
+      /* Upload zone — bigger tap area */
+      .upload-zone { padding: 32px 18px; }
+      .upload-icon { font-size: 2.2rem; }
+      .upload-text { font-size: 0.95rem; }
+      .upload-hint { font-size: 0.8rem; }
+      .privacy-note { font-size: 0.75rem; padding: 12px 14px; }
+
+      .app-intro-card { padding: 18px; border-radius: 18px; margin: 18px 0; }
+      .app-intro-card p { font-size: 0.86rem; }
+      .app-feature-list li { font-size: 0.86rem; }
+      .early-access-note { font-size: 0.82rem; padding: 14px; }
+
+      /* Processing */
+      .loader { width: 52px; height: 52px; margin-bottom: 20px; }
+
+      /* Results */
+      .preview-list { max-height: 180px; }
+      .preview-list li { padding: 10px 0; font-size: 0.95rem; }
+      .preview-stat { padding: 18px; }
+      .preview-stat .value { font-size: 2rem; }
+
+  
+    .no-sub-card {
+      margin: 24px 0;
+      padding: 24px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      text-align: center;
+    }
+
+    .no-sub-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+
+    .no-sub-card h3 {
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+
+    .no-sub-card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Waitlist form */
+      .waitlist-form input { padding: 16px 18px; font-size: 16px; } /* 16px keeps iOS from zooming */
+      .waitlist-form button { padding: 18px; font-size: 1rem; }
+
+      /* Recurrly Index reveal */
+      .index-number { font-size: clamp(2.6rem, 13vw, 4rem); }
+      .index-personality { font-size: 0.9rem; padding: 10px 18px; margin-bottom: 24px; }
+      .index-stats { gap: 10px; margin: 20px 0; }
+      .index-stat { padding: 14px 10px; }
+      .index-stat .num { font-size: 1.4rem; }
+      .index-stat .desc { font-size: 0.72rem; }
+
+      /* Coupon — make sure code doesn't overflow */
+      .coupon { padding: 22px; border-radius: 20px; margin: 22px 0; }
+      .coupon::before { font-size: 4.5rem; top: -12px; right: -12px; }
+      .coupon h3 { font-size: 1.15rem; }
+      .coupon p { font-size: 0.8rem; }
+      .coupon-code { font-size: 0.95rem; padding: 10px 16px; letter-spacing: 0.02em; }
+
+      /* Share buttons full-width on small screens */
+      .share-row { flex-direction: column; gap: 8px; }
+      .share-btn { min-width: 100%; padding: 14px; }
+
+      /* Welcome animation */
+      .welcome-text { font-size: clamp(2rem, 11vw, 3.4rem); }
+
+      /* Footer */
+      footer { padding: 40px 20px 32px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 20px; }
+    }
+
+    /* Very small phones (iPhone SE, narrow Android) */
+    @media (max-width: 380px) {
+      nav { padding: 12px 16px; }
+      .hero { padding: 80px 16px 48px; }
+      section { padding: 52px 16px; }
+      h1 { font-size: 2rem; }
+      .modal { padding: 28px 18px 24px; }
+      .modal h2 { font-size: 1.4rem; }
+      .upload-zone { padding: 26px 14px; }
+      .index-stats { grid-template-columns: 1fr; }
+      .coupon { padding: 20px 18px; }
+    }
+
+    /* Reduce motion for users who prefer it */
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-overlay, .welcome-text { animation: none; }
+      .welcome-overlay { display: none; }
+      * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="welcome-overlay" id="welcomeOverlay">
+  <div class="welcome-text">Welcome to <em>Recurrly</em></div>
+</div>
+
+<nav>
+  <div class="logo">Recurrly</div>
+  <a href="#scanner" class="nav-cta" onclick="openScanner(event)">Try the scanner</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="scanner">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="tag">Early access + free biriyani for the first 50 🍛</div>
+    <h1>How many subscriptions are you <em>actually</em> paying for?</h1>
+    <p class="hero-sub">Be honest, you don't know. Upload your bank statement and we'll find every single one in 10 seconds. Recurrly is the new app we’re building to scan, track, and remind you before subscriptions renew.</p>
+    <div class="cta-group">
+      <button class="btn-primary" onclick="openScanner()">
+        Find your subscriptions
+        <span>→</span>
+      </button>
+    </div>
+    <div class="hero-meta">
+      <span>10 second scan</span>
+      <span>Track renewals later</span>
+      <span>We don't store your file</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section">
+  <div class="container">
+    <span class="section-label">How it works</span>
+    <h2>Scan today. <em>Track tomorrow.</em></h2>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">01</span>
+        <h3>Upload your statement</h3>
+        <p>Drop a PDF of your bank or credit card statement. Or a screenshot of your transactions. Whatever you've got.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <h3>AI does the digging</h3>
+        <p>Our scanner reads every line, spots recurring charges, and calculates what you’re paying monthly and yearly.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <h3>Join early access</h3>
+        <p>Get your Recurrly Index, grab the biriyani coupon, and join the app waitlist so you can track renewals when Recurrly launches.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <div class="container">
+    <span class="section-label">Don't worry</span>
+    <h2>Your statement <em>stays yours</em>.</h2>
+    <p class="trust-sub">We get it — uploading a bank statement is a big ask. Here's exactly what happens to your file.</p>
+    <div class="trust-grid">
+      <div class="trust-item">
+        <strong>Not stored</strong>
+        Your file is processed in memory and discarded the moment we extract the subscriptions.
+      </div>
+      <div class="trust-item">
+        <strong>Not shared</strong>
+        We only save your name, email, scan totals, and early access signup details. We do not save your statement file.
+      </div>
+      <div class="trust-item">
+        <strong>Encrypted</strong>
+        Every upload travels over HTTPS. Your data never touches a hard drive on our side.
+      </div>
+      <div class="trust-item">
+        <strong>Optional</strong>
+        Don't trust us yet? Use the sample statement and still get your Recurrly Index.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="logo" style="margin-bottom: 8px;">Recurrly</div>
+      <p class="copyright">© 2026 Recurrly. Built by Viki, with love and one too many subscriptions.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#scanner">Scan</a>
+      <a href="https://recurrly.shop">Main site</a>
+      <a href="mailto:elavignesh@gmail.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL: SCANNER -->
+<div class="modal-backdrop" id="modalUpload">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAllModals()">×</button>
+    <h2>Drop your <em style="font-family: var(--display); color: var(--accent);">statement</em></h2>
+    <p>A screenshot of your transactions, or a PDF of your bank or credit card statement. We'll do the rest.</p>
+
+    <label class="upload-zone" id="uploadZone">
+      <div class="upload-icon">📄</div>
+      <div class="upload-text">Drop a file or click to upload</div>
+      <div class="upload-hint">PDF, PNG, or JPG · up to 3MB</div>
+      <input type="file" class="file-input" id="fileInput" accept=".pdf,.png,.jpg,.jpeg">
+    </label>
+
+    <div class="privacy-note">
+      <span>🔒</span>
+      <span><strong>We don't store anything.</strong> Your file is processed in memory and discarded. We only save your scan results if you join the waitlist.</span>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: PROCESSING -->
+<div class="modal-backdrop" id="modalProcessing">
+  <div class="modal">
+    <div class="processing">
+      <div class="loader"></div>
+
+      <div class="recurrly-loading-copy">
+        <h2 style="margin-bottom: 8px;">Meet Recurrly.</h2>
+        <p>A simple way to find, track, and stay ahead of your subscriptions.</p>
+      </div>
+
+      <ul class="processing-steps" id="processingSteps">
+        <li class="active" data-step="1">Find every subscription</li>
+        <li data-step="2">Track your monthly spend</li>
+        <li data-step="3">Remind you before renewals</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: RESULTS PREVIEW -->
+<div class="modal-backdrop" id="modalResults">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAllModals()">×</button>
+    <span class="index-label">The damage report</span>
+    <h2>We found <em id="resultsCount">7</em> subscriptions.</h2>
+    <p>If we found subscriptions, you’ll see them below. If this file looks clean, Recurrly can still help you stay ahead of future renewals.</p>
+
+    <div class="app-intro-card">
+      <div class="mini-product-pill">Coming soon: Recurrly app</div>
+      <p><strong>Scan once, then track forever.</strong> Recurrly will help you detect subscriptions, keep them in one dashboard, and notify you before the next renewal date so you can cancel or review before money leaves your account.</p>
+      <ul class="app-feature-list">
+        <li>Scan statements and detect subscriptions automatically</li>
+        <li>Track monthly and yearly subscription spending</li>
+        <li>Get reminders before renewal dates</li>
+      </ul>
+    </div>
+
+    <ul class="preview-list" id="previewList"></ul>
+
+    <div class="no-sub-card" id="noSubCard" style="display:none;">
+      <div class="no-sub-icon">✨</div>
+      <h3>No paid subscriptions found.</h3>
+      <p>This file looks clean. But Recurrly can still help you track future subscriptions and remind you before renewals hit.</p>
+    </div>
+
+    <div class="preview-stat">
+      <div class="label">You're spending</div>
+      <div class="value" id="previewTotal">₹0</div>
+    </div>
+
+    <form class="waitlist-form" id="waitlistForm">
+      <input type="text" name="name" placeholder="Your name" required>
+      <input type="email" name="email" placeholder="your@email.com" required>
+      <button type="submit" id="submitBtn">Reveal my Index + Join Early Access →</button>
+      <div class="form-error" id="formError" style="display:none;"></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: RECURRLY INDEX REVEAL -->
+<div class="modal-backdrop" id="modalIndex">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAllModals()">×</button>
+    <div class="index-hero">
+      <div class="index-label">Your Recurrly Index</div>
+      <div class="index-number" id="indexNumber">₹0</div>
+      <div class="index-period">per year, on subscriptions</div>
+      <div class="index-personality" id="indexPersonality">The Streamer 📺</div>
+    </div>
+
+    <div class="index-stats">
+      <div class="index-stat">
+        <span class="num" id="statCount">0</span>
+        <span class="desc">subscriptions found</span>
+      </div>
+      <div class="index-stat">
+        <span class="num" id="statMonthly">₹0</span>
+        <span class="desc">monthly outflow</span>
+      </div>
+    </div>
+
+    <div class="coupon">
+      <div class="coupon-label">🍛 Biriyani Coupon</div>
+      <h3>One free biriyani, on Viki.</h3>
+      <p>DM this code to <strong>@vigneshviki</strong> on Instagram. Valid till June 30, 2026. First 50 only — be quick.</p>
+      <div class="coupon-code" id="couponCode">VIKI-XXXX-XXXX</div>
+    </div>
+
+    <div class="app-intro-card">
+      <div class="mini-product-pill">You’re on the early access list ✅</div>
+      <p><strong>Next step: the Recurrly app.</strong> When we launch, you’ll be able to scan subscriptions, track your total spend, and get notified before renewals hit.</p>
+      <div class="early-access-note">
+        <strong>Why this matters:</strong> today you found the damage. Recurrly’s app will help you prevent the next surprise charge.
+      </div>
+    </div>
+
+    <div class="share-row">
+      <button class="share-btn primary" onclick="shareIndex()">Share my Index</button>
+      <button class="share-btn" onclick="copyCoupon()">Copy coupon code</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ============ WELCOME ANIMATION ============
+  setTimeout(() => {
+    const overlay = document.getElementById('welcomeOverlay');
+    if (overlay) overlay.remove();
+  }, 2500);
+
+  // ============ CONFIG ============
+  // Backend handles OpenAI API key + Google Sheets webhook server-side.
+  // For local dev, point this to your Replit URL or localhost.
+  const BACKEND_URL = ''; // leave empty for same-origin (when hosted on Replit with backend)
+
+  // ============ DEMO DATA ============
+  // Used when user picks "sample statement" — also fallback if scan returns nothing.
+  const DEMO_SUBSCRIPTIONS = [
+    { name: 'Netflix', monthly: 649, category: 'streaming' },
+    { name: 'Spotify Premium', monthly: 119, category: 'streaming' },
+    { name: 'Amazon Prime', monthly: 299, category: 'streaming' },
+    { name: 'Disney+ Hotstar', monthly: 299, category: 'streaming' },
+    { name: 'iCloud 200GB', monthly: 75, category: 'productivity' },
+    { name: 'Cult.fit', monthly: 999, category: 'fitness' },
+    { name: 'ChatGPT Plus', monthly: 1700, category: 'productivity' }
+  ];
+
+  // ============ STATE ============
+  let currentScanResults = null;
+  let currentIndex = null;
+
+  // ============ MODAL HELPERS ============
+  function openModal(id) {
+    closeAllModals();
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeAllModals() {
+    document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('active'));
+    document.body.style.overflow = '';
+  }
+
+  function openScanner(e) {
+    if (e) e.preventDefault();
+    openModal('modalUpload');
+  }
+
+  function openScannerDemo() {
+    openModal('modalUpload');
+  }
+
+  // Close modal on backdrop click
+  document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeAllModals();
+    });
+  });
+
+  // Close on ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllModals();
+  });
+
+  // ============ FILE UPLOAD ============
+  const uploadZone = document.getElementById('uploadZone');
+  const fileInput = document.getElementById('fileInput');
+
+  uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.classList.add('dragover');
+  });
+
+  uploadZone.addEventListener('dragleave', () => {
+    uploadZone.classList.remove('dragover');
+  });
+
+  uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('dragover');
+    if (e.dataTransfer.files.length) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length) handleFile(e.target.files[0]);
+  });
+
+  async function handleFile(file) {
+    if (file.size > 3 * 1024 * 1024) {
+      alert('File too large. Max 3MB. Most bank statements are well under this — try a smaller PDF or a screenshot.');
+      return;
+    }
+
+    openModal('modalProcessing');
+    animateProcessingSteps();
+
+    try {
+      // Read file as base64 (works around Vercel's serverless body parser)
+      const base64 = await fileToBase64(file);
+
+      const response = await fetch(`${BACKEND_URL}/api/scan`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          file: base64,
+          mimetype: file.type
+        })
+      });
+
+      if (!response.ok) throw new Error('Scan failed');
+      const data = await response.json();
+
+      if (!data.subscriptions || data.subscriptions.length === 0) {
+        // Successful scan, but no paid subscriptions found
+        showResults([], false);
+      } else {
+        showResults(data.subscriptions, false);
+      }
+    } catch (err) {
+      console.error(err);
+      // Graceful fallback — show demo if backend is down
+      showResults(DEMO_SUBSCRIPTIONS, true);
+    }
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function runDemoScan() {
+    openModal('modalProcessing');
+    animateProcessingSteps();
+    setTimeout(() => showResults(DEMO_SUBSCRIPTIONS, true), 3500);
+  }
+
+  function animateProcessingSteps() {
+    const steps = document.querySelectorAll('#processingSteps li');
+    steps.forEach(s => { s.classList.remove('active', 'done'); });
+    steps[0].classList.add('active');
+
+    setTimeout(() => {
+      steps[0].classList.remove('active');
+      steps[0].classList.add('done');
+      steps[1].classList.add('active');
+    }, 1200);
+
+    setTimeout(() => {
+      steps[1].classList.remove('active');
+      steps[1].classList.add('done');
+      steps[2].classList.add('active');
+    }, 2400);
+  }
+
+  // ============ RESULTS ============
+  function showResults(subscriptions, isDemo) {
+    currentScanResults = subscriptions;
+    currentIndex = calculateIndex(subscriptions);
+
+    const hasSubscriptions = subscriptions.length > 0;
+
+    // Populate preview
+    const list = document.getElementById('previewList');
+    const noSubCard = document.getElementById('noSubCard');
+    const previewTotal = document.getElementById('previewTotal');
+    const resultsCount = document.getElementById('resultsCount');
+
+    if (hasSubscriptions) {
+      list.style.display = '';
+      if (noSubCard) noSubCard.style.display = 'none';
+
+      list.innerHTML = subscriptions.slice(0, 5).map(s => `
+        <li>
+          <span class="sub-name">${escapeHtml(s.name)}</span>
+          <span class="sub-price">₹${s.monthly}/mo</span>
+        </li>
+      `).join('');
+
+      resultsCount.textContent = subscriptions.length;
+      previewTotal.textContent = `₹${currentIndex.monthly.toLocaleString('en-IN')}/month`;
+    } else {
+      list.style.display = 'none';
+      if (noSubCard) noSubCard.style.display = 'block';
+
+      resultsCount.textContent = '0';
+      previewTotal.textContent = '₹0/month';
+    }
+
+    openModal('modalResults');
+  }
+
+  function calculateIndex(subs) {
+    const monthly = subs.reduce((sum, s) => sum + (s.monthly || 0), 0);
+    const annual = monthly * 12;
+    const count = subs.length;
+
+    // Personality logic
+    const categoryCounts = {};
+    subs.forEach(s => {
+      const c = s.category || 'other';
+      categoryCounts[c] = (categoryCounts[c] || 0) + 1;
+    });
+
+    let personality = 'Renaissance Subscriber 🎨';
+    const dominant = Object.entries(categoryCounts).sort((a, b) => b[1] - a[1])[0];
+
+    if (dominant && dominant[1] / count >= 0.5) {
+      if (dominant[0] === 'streaming') personality = 'The Streamer 📺';
+      else if (dominant[0] === 'productivity') personality = 'SaaS Hoarder 💻';
+      else if (dominant[0] === 'fitness') personality = 'Aspirational Athlete 💪';
+      else if (dominant[0] === 'food') personality = 'Convenience Connoisseur 🍔';
+    } else if (count >= 8) {
+      personality = 'Subscription Maximalist 🎯';
+    } else if (count <= 2) {
+      personality = 'The Minimalist 🧘';
+    }
+
+    return { monthly, annual, count, personality };
+  }
+
+  // ============ WAITLIST SUBMISSION ============
+  document.getElementById('waitlistForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = document.getElementById('submitBtn');
+    const errorEl = document.getElementById('formError');
+    errorEl.style.display = 'none';
+
+    btn.disabled = true;
+    btn.textContent = 'Joining early access...';
+
+    const payload = {
+      name: form.name.value.trim(),
+      email: form.email.value.trim(),
+      subscriptionCount: currentIndex.count,
+      monthlySpend: currentIndex.monthly,
+      annualSpend: currentIndex.annual,
+      personality: currentIndex.personality
+    };
+
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/waitlist`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Submission failed');
+
+      revealIndex(data.couponCode || generateCouponCode());
+    } catch (err) {
+      console.error(err);
+      // Fallback — still let them see the index even if waitlist backend fails
+      // (We can always export from server logs later. Don't break the user moment.)
+      revealIndex(generateCouponCode());
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Reveal my Index + Join Early Access →';
+    }
+  });
+
+  function generateCouponCode() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let code = 'VIKI-';
+    for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    code += '-';
+    for (let i = 0; i < 4; i++) code += chars[Math.floor(Math.random() * chars.length)];
+    return code;
+  }
+
+  function revealIndex(couponCode) {
+    document.getElementById('indexNumber').textContent = `₹${currentIndex.annual.toLocaleString('en-IN')}`;
+    document.getElementById('statCount').textContent = currentIndex.count;
+    document.getElementById('statMonthly').textContent = `₹${currentIndex.monthly.toLocaleString('en-IN')}`;
+    document.getElementById('indexPersonality').textContent = currentIndex.personality;
+    document.getElementById('couponCode').textContent = couponCode;
+    openModal('modalIndex');
+  }
+
+  // ============ SHARING ============
+  function shareIndex() {
+    const text = `My Recurrly Index: ₹${currentIndex.annual.toLocaleString('en-IN')}/year on ${currentIndex.count} subscriptions. I'm officially ${currentIndex.personality}. Recurrly helps you scan, track, and get reminded before renewals. Find yours → recurrly.shop`;
+
+    if (navigator.share) {
+      navigator.share({ title: 'My Recurrly Index', text, url: 'https://recurrly.shop' });
+    } else {
+      navigator.clipboard.writeText(text);
+      alert('Copied! Paste it on your Instagram story 📲');
+    }
+  }
+
+  function copyCoupon() {
+    const code = document.getElementById('couponCode').textContent;
+    navigator.clipboard.writeText(code);
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = 'Copied ✓';
+    setTimeout(() => btn.textContent = orig, 1500);
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+</script>
+</body>
+</html>
